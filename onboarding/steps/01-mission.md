@@ -252,10 +252,4 @@ tell the bot:
 
 Start a new chat thread and paste:
 
-> I'm onboarding to TRT. I've completed Step 1 (Mission &
-> Team Structure). Please guide me through Step 2: Slack
-> Channels & Communication. Research the current Slack
-> channels a TRT engineer should join or monitor, what each
-> is used for, and any channel conventions. Present each
-> channel or group of channels as a separate substep — one
-> action at a time.
+> Start TRT onboarding Step 2 from the repo mstaeble/trt-docs
