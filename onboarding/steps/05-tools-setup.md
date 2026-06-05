@@ -77,7 +77,9 @@ commands frequently output JSON, and `jq` lets you
 extract specific fields. For example, extracting image
 names from a release payload:
 ```
-oc adm release info 4.18.0 --output=json | jq '.references.spec.tags[].name'
+oc adm release info -a ~/pull-secret.json \
+  quay.io/openshift-release-dev/ocp-release:4.18.0-x86_64 \
+  --output=json | jq '.references.spec.tags[].name'
 ```
 
 **`yq`** — Like `jq`, but for YAML. Many CI
@@ -156,29 +158,47 @@ Controller dashboard — these commands let you dig deeper
 from the command line.
 
 **`oc adm release info`** inspects a release payload's
-contents and metadata:
+contents and metadata.
+
+These commands require a **full image pullspec** — bare
+version tags like `4.18.0` don't resolve unless you're
+logged in to a cluster that knows about that release. The
+full pullspec is unambiguous and always works. GA release
+images live on `quay.io/openshift-release-dev/ocp-release`
+with an architecture suffix (e.g. `-x86_64`, `-aarch64`):
 
 View all components in a payload:
 ```
-oc adm release info 4.18.0
+oc adm release info -a ~/pull-secret.json \
+  quay.io/openshift-release-dev/ocp-release:4.18.0-x86_64
 ```
 
 Find the image for a specific component:
 ```
-oc adm release info --image-for=tests 4.18.0
+oc adm release info -a ~/pull-secret.json \
+  --image-for=tests \
+  quay.io/openshift-release-dev/ocp-release:4.18.0-x86_64
 ```
 
 Show the Git commits included in each component (useful
 for identifying which code is in a rejected payload):
 ```
-oc adm release info --commit-urls 4.18.0
+oc adm release info -a ~/pull-secret.json \
+  --commit-urls \
+  quay.io/openshift-release-dev/ocp-release:4.18.0-x86_64
 ```
 
 Use JSON output for scripting:
 ```
-oc adm release info 4.18.0 --output=json \
+oc adm release info -a ~/pull-secret.json \
+  quay.io/openshift-release-dev/ocp-release:4.18.0-x86_64 \
+  --output=json \
   | jq '.references.spec.tags[] | select(.name=="machine-os-content")'
 ```
+
+If you're on an Apple Silicon Mac, the `-aarch64` tag
+works too — but both architectures contain the same
+metadata, so either one produces correct results.
 
 **`oc adm release extract`** pulls files from a release
 payload. The most common use is extracting the
@@ -409,9 +429,9 @@ Verify your tools and access are ready:
   `mikefarah/yq`
 - Your pull secret file exists and is valid JSON
   (`jq . ~/pull-secret.json` succeeds)
-- `oc adm release info 4.18.0` returns payload
-  information (this uses a public tag and should work
-  without a pull secret)
+- `oc adm release info -a ~/pull-secret.json quay.io/openshift-release-dev/ocp-release:4.18.0-x86_64`
+  returns payload information (substitute `-aarch64` if
+  you're on Apple Silicon)
 - `oc whoami` with the `app.ci` context shows your
   Kerberos ID (`oc config use-context app.ci` first if
   you have multiple contexts)
