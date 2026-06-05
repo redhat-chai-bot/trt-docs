@@ -294,20 +294,33 @@ A suggested folder structure:
 
 ### Verification
 
-Open each URL below and confirm it loads without errors.
-If any dashboard requires access you don't have, check
-with your onboarding buddy.
+Open each URL below and confirm it loads. If any
+dashboard requires access you don't have, the access
+notes tell you what's needed.
 
 - Sippy: https://sippy.dptools.openshift.org/sippy-ng/
+  Access: public (no login required for read-only
+  viewing)
 - Release Controller:
   https://amd64.ocp.releases.ci.openshift.org/
+  Access: public
 - Prow: https://prow.ci.openshift.org/
+  Access: public
 - CI Search: https://search.ci.openshift.org/
+  Access: public
 - Grafana: https://grafana-loki.ci.openshift.org/
+  Access: requires Red Hat SSO login
 - SHIP Status: https://ship-status.ci.openshift.org/
+  Access: public
 - Jira (TRT): https://redhat.atlassian.net/projects/TRT/
-- Jira (OCPBUGS): https://redhat.atlassian.net/projects/OCPBUGS/
+  Access: requires Red Hat SSO and the
+  openshift-technical-release-team Rover group
+  (provisioned in Step 2)
+- Jira (OCPBUGS):
+  https://redhat.atlassian.net/projects/OCPBUGS/
+  Access: requires Red Hat SSO
 - CI Docs: https://docs.ci.openshift.org/
+  Access: public
 
 ---
 
