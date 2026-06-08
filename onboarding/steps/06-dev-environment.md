@@ -93,10 +93,10 @@ directory (`vendor/`). This means:
   ```
   git clone https://github.com/openshift/sippy.git
   cd sippy
-  head -2 go.mod
+  grep '^go ' go.mod
   ```
-  Note the `go X.Y` line — your installed Go version
-  must meet or exceed it.
+  This prints the required Go version (e.g. `go 1.25.0`).
+  Your installed version must meet or exceed it.
 - Verify you can build the backend: `make sippy`
 
 ---
